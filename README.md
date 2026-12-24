@@ -1,6 +1,6 @@
-# LicoArc Rust
+# Cordinary Rust
 
-LicoArc Rust is an independent safe-Rust implementation of the exact
+Cordinary Rust is an independent safe-Rust implementation of the exact
 current Candidate/COMPLETE stable-core v1 input. It admits only an explicitly
 supplied content-addressed authority bundle, exposes sealed Initiator and
 Responder Endpoints, implements the hybrid handshake and classic Double
@@ -8,7 +8,7 @@ Ratchet, and composes all eight mandatory capabilities through caller-owned
 purpose-specific opaque secret handles and atomic state, handle-lifecycle, and
 effect boundaries.
 
-LicoArc remains the sole authority for protocol semantics; this crate does not
+Cordinary remains the sole authority for protocol semantics; this crate does not
 mint identifiers, patch wire semantics, or translate protocol meaning. It is
 not an executable or published Protocol Line and makes no formal security,
 deployment, interoperability, audit, device, operation, or support claim.

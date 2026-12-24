@@ -1,4 +1,4 @@
-# LicoArc Rust Status
+# Cordinary Rust Status
 
 ## Implementation
 
