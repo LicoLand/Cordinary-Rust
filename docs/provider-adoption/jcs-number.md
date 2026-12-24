@@ -10,7 +10,7 @@ default float formatter is not used as the JCS number oracle.
 
 Local validation rejects non-finite values and integral values outside
 `[-9007199254740991, 9007199254740991]` before canonical output. Local tests
-cover the current LicoArc `1e-6` vector plus the applicable finite,
+cover the current Cordinary `1e-6` vector plus the applicable finite,
 non-integral RFC 8785 Appendix B boundary and rounding samples. UTF-16 member
 ordering, source bounds, duplicate detection, string escaping, and protocol
 digest domains remain local responsibilities outside the number provider.

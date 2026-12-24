@@ -4,7 +4,7 @@ The crate locks one fixed RustCrypto provider generation. The adapter exposes
 only SHA-256, HKDF-SHA-256, HMAC-SHA-256, ChaCha20-Poly1305, X25519, Ed25519,
 ML-KEM-768, and ML-DSA-65 operations. Neither callers nor wire input select an
 algorithm, parameter set, dependency, fallback, or reduced-round variant.
-LicoArc remains the sole authority for protocol domains and failure meaning.
+Cordinary remains the sole authority for protocol domains and failure meaning.
 
 ## Locked direct dependencies
 

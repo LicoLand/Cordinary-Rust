@@ -1,6 +1,6 @@
 # Security Policy
 
-LicoArc owns protocol and cryptographic semantics; this repository never
+Cordinary owns protocol and cryptographic semantics; this repository never
 repairs, extends, or reinterprets them. The implementation uses one pinned
 fixed-algorithm provider generation, strict signature verification, ML-KEM
 implicit rejection, bounded state transitions, and local `unsafe_code =
