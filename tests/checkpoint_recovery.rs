@@ -4,12 +4,12 @@
 //! These cases are synthetic end to end: caller-owned custody is an in-memory
 //! map, the durable state is an in-memory store, keys and payloads are fixed
 //! markers, and the admitted Line comes from the explicit read-only authority
-//! bundle named by `LICOARC_AUTHORITY_BUNDLE`. No real key, endpoint, user
+//! bundle named by `CORDINARY_AUTHORITY_BUNDLE`. No real key, endpoint, user
 //! database, or operational material is involved.
 
 use std::{cell::RefCell, collections::HashMap, rc::Rc};
 
-use licoarc::{
+use cordinary::{
     AuthorityBundle, Error, ErrorCode, Stage,
     encoding::{self, CborValue},
     endpoint::{
@@ -457,9 +457,9 @@ fn scope() -> &'static [u8] {
     b"checkpoint-recovery"
 }
 
-fn authority() -> licoarc::VerifiedProtocolLine {
-    let bundle = std::env::var_os("LICOARC_AUTHORITY_BUNDLE")
-        .expect("LICOARC_AUTHORITY_BUNDLE must name the explicit read-only bundle");
+fn authority() -> cordinary::VerifiedProtocolLine {
+    let bundle = std::env::var_os("CORDINARY_AUTHORITY_BUNDLE")
+        .expect("CORDINARY_AUTHORITY_BUNDLE must name the explicit read-only bundle");
     let bytes = std::fs::read(bundle).expect("explicit authority bundle must be readable");
     AuthorityBundle::new(&bytes)
         .admit()
@@ -478,7 +478,7 @@ fn identity(custody: &TestCustody, marker: u8) -> (IdentityPublic, IdentitySigni
     (identity, signing)
 }
 
-fn trusted(line: &licoarc::VerifiedProtocolLine, identity: &IdentityPublic) -> TrustedIdentity {
+fn trusted(line: &cordinary::VerifiedProtocolLine, identity: &IdentityPublic) -> TrustedIdentity {
     TrustedIdentity::resolve(
         line,
         &FixedTrust {
@@ -494,7 +494,7 @@ type ResponderEndpoint = Endpoint<Responder, RustCryptoProvider, TestCustody, St
 type InitiatorEndpoint = Endpoint<Initiator, RustCryptoProvider, TestCustody, Store>;
 
 struct Session {
-    line: licoarc::VerifiedProtocolLine,
+    line: cordinary::VerifiedProtocolLine,
     responder: ResponderEndpoint,
     initiator: InitiatorEndpoint,
     responder_store: Store,
@@ -812,7 +812,7 @@ fn checkpoints_refuse_tampering_truncation_unknown_versions_and_capabilities() {
     let body = encoding::encode(&CborValue::Map(map.clone())).unwrap();
     let unkeyed = provider.sha256(
         &[
-            b"LICOARC-V1/ENDPOINT-CHECKPOINT/SNAPSHOT\0".as_slice(),
+            b"CORDINARY-V1/ENDPOINT-CHECKPOINT/SNAPSHOT\0".as_slice(),
             body.as_slice(),
         ]
         .concat(),
@@ -857,7 +857,7 @@ fn checkpoints_refuse_tampering_truncation_unknown_versions_and_capabilities() {
         .hmac_sha256(
             integrity().expose_secret_bytes(),
             &[
-                b"LICOARC-V1/ENDPOINT-CHECKPOINT/SNAPSHOT\0".as_slice(),
+                b"CORDINARY-V1/ENDPOINT-CHECKPOINT/SNAPSHOT\0".as_slice(),
                 body.as_slice(),
             ]
             .concat(),

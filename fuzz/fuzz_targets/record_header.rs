@@ -1,7 +1,7 @@
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use licoarc::protection::RatchetHeader;
+use cordinary::protection::RatchetHeader;
 
 // Mirrors the bounded header-prefix scan the receiver applies before
 // authenticating a protected record: candidate header lengths 38..=48.

@@ -1,4 +1,4 @@
-use licoarc::{
+use cordinary::{
     Error, ErrorCode, Stage,
     encoding::CborValue,
     group::{GroupState, Member, MemberRole},

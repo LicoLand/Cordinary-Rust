@@ -1,5 +1,5 @@
 [package]
-name = "licoarc"
+name = "cordinary"
 version = "0.2.0"
 edition = "2024"
 rust-version = "1.95"
@@ -7,7 +7,7 @@ license = "Apache-2.0"
 description = "Independent safe-Rust implementation of the current Cordinary stable-core Candidate."
 repository = "https://github.com/LicoLand/Cordinary-Rust"
 readme = "README.md"
-keywords = ["cordinary", "licoarc", "protocol", "cryptography", "post-quantum"]
+keywords = ["cordinary", "protocol", "cryptography", "post-quantum"]
 categories = ["cryptography", "network-programming"]
 
 [dependencies]

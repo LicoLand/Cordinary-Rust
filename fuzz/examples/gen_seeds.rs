@@ -1,10 +1,10 @@
 //! Writes one structurally valid wire encoding per fuzz target into
 //! `fuzz/corpus/<target>/` so coverage-guided runs start inside the
 //! grammars instead of rediscovering the CBOR map shapes.
-use licoarc::encoding::CborValue;
-use licoarc::endpoint::{FirstPacket, PrekeyBundle, SessionAccept};
-use licoarc::protection::RatchetHeader;
-use licoarc::transport::{ClientFrame, FailureClass, StationFrame, TransportOutcome};
+use cordinary::encoding::CborValue;
+use cordinary::endpoint::{FirstPacket, PrekeyBundle, SessionAccept};
+use cordinary::protection::RatchetHeader;
+use cordinary::transport::{ClientFrame, FailureClass, StationFrame, TransportOutcome};
 use std::collections::BTreeMap;
 use std::path::Path;
 
@@ -30,7 +30,7 @@ fn main() {
     write(
         "cbor_decode",
         "nested",
-        &licoarc::encoding::encode(&CborValue::Map(deep)).unwrap(),
+        &cordinary::encoding::encode(&CborValue::Map(deep)).unwrap(),
     );
 
     let hello = ClientFrame::Hello {
@@ -108,13 +108,13 @@ fn main() {
         initiator_ml_dsa_65_key_id: [0x12; 32],
         initiator_ed25519_signature: [0x34; 64],
         initiator_ml_dsa_65_signature: vec![0x56; 3309],
-        client_confirm_ciphertext: [0x78; 36],
+        client_confirm_ciphertext: [0x78; 38],
         client_confirm_tag: [0x9a; 16],
     };
     write(
         "first_packet",
         "valid",
-        &licoarc::endpoint::encode_first_packet(&packet).unwrap(),
+        &cordinary::endpoint::encode_first_packet(&packet).unwrap(),
     );
 
     let accept = SessionAccept {
@@ -129,7 +129,7 @@ fn main() {
     write(
         "session_accept",
         "valid",
-        &licoarc::endpoint::encode_session_accept(&accept).unwrap(),
+        &cordinary::endpoint::encode_session_accept(&accept).unwrap(),
     );
 
     let header = RatchetHeader {

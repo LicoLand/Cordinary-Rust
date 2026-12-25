@@ -27,9 +27,9 @@ impl SecurityAccounting {
             serde_json::from_value(line.source("spec/v1/manifest.json")?.clone())
                 .map_err(|_| accounting(ErrorCode::InvalidAuthorityInput))?;
 
-        if claims.schema != "https://licoarc.com/spec/schemas/security-claims.schema.json"
-            || claims.id != "https://licoarc.com/spec/v1/security/claims.json"
-            || claims.registry_version != "licoarc.security-claims.v1"
+        if claims.schema != "https://cordinary.org/spec/schemas/security-claims.schema.json"
+            || claims.id != "https://cordinary.org/spec/v1/security/claims.json"
+            || claims.registry_version != "cordinary.security-claims.v1"
             || claims.lifecycle != "Candidate"
             || claims.claim_status_values != ["unproved", "proved", "explicit-nonclaim"]
             || claims.claims.is_empty()
@@ -43,9 +43,9 @@ impl SecurityAccounting {
                 .iter()
                 .any(|value| !lower_token(value, 128))
             || bindings.schema
-                != "https://licoarc.com/spec/schemas/security-formal-bindings.schema.json"
-            || bindings.id != "https://licoarc.com/spec/v1/security/formal-bindings.json"
-            || bindings.registry_version != "licoarc.formal-bindings.v1"
+                != "https://cordinary.org/spec/schemas/security-formal-bindings.schema.json"
+            || bindings.id != "https://cordinary.org/spec/v1/security/formal-bindings.json"
+            || bindings.registry_version != "cordinary.formal-bindings.v1"
             || bindings.lifecycle != "Candidate"
             || bindings.status != "complete"
             || bindings.required_kinds

@@ -51,11 +51,12 @@ verification does not claim publication, interoperability, or external audit.
 
 ## Release
 
-The initial `licoarc` 0.1.0 upload to crates.io was made manually from the
+The pre-rebrand `licoarc` 0.1.0 upload to crates.io was made manually from the
 `licoarc-v0.1.0` tag commit, as crates.io requires before Trusted Publishing
-can be configured; later versions are published from `licoarc-v<version>`
-tags on the default branch by the repository's Publish workflow. Each
-published version is recorded here with its source commit and checksum.
+can be configured; future Cordinary crate versions are published as `cordinary`
+from `cordinary-v<version>` tags on the default branch by the repository's
+Publish workflow. Each published version is recorded here with its source
+commit and checksum.
 
 | Version | Source commit | crates.io checksum (SHA-256) |
 | --- | --- | --- |

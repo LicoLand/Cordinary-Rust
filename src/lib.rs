@@ -1,6 +1,6 @@
 //! Independent safe-Rust implementation of the exact current stable-core Line.
 //!
-//! LicoArc-owned bytes are supplied explicitly and remain the sole protocol
+//! Cordinary-owned bytes are supplied explicitly and remain the sole protocol
 //! authority. Product policy, persistence, custody, transport, and effects stay
 //! caller-owned.
 

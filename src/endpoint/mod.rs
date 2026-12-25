@@ -35,7 +35,7 @@ mod sealed {
 ///
 /// ```compile_fail
 /// struct ThirdRole;
-/// impl licoarc::endpoint::Role for ThirdRole {}
+/// impl cordinary::endpoint::Role for ThirdRole {}
 /// ```
 pub trait Role: sealed::Role {}
 
@@ -206,7 +206,7 @@ pub struct FirstPacket {
     pub initiator_ml_dsa_65_key_id: [u8; 32],
     pub initiator_ed25519_signature: [u8; 64],
     pub initiator_ml_dsa_65_signature: Vec<u8>,
-    pub client_confirm_ciphertext: [u8; 36],
+    pub client_confirm_ciphertext: [u8; 38],
     pub client_confirm_tag: [u8; 16],
 }
 
@@ -787,11 +787,11 @@ impl<P: Provider, C: KeyCustody, S: AtomicState<EndpointState>> Endpoint<Initiat
                 initiator_ml_dsa_65_key_id: initiator_identity.ml_dsa_65_key_id,
                 initiator_ed25519_signature: [0; 64],
                 initiator_ml_dsa_65_signature: Vec::new(),
-                client_confirm_ciphertext: [0; 36],
+                client_confirm_ciphertext: [0; 38],
                 client_confirm_tag: [0; 16],
             };
             let core = handshake_core(&self.provider, &packet)?;
-            let input = [b"LICOARC-V1/HANDSHAKE/INITIATOR-SIGN\0".as_slice(), &core].concat();
+            let input = [b"CORDINARY-V1/HANDSHAKE/INITIATOR-SIGN\0".as_slice(), &core].concat();
             packet.initiator_ed25519_signature = self
                 .custody
                 .ed25519_sign(&signing.ed25519, &input)
@@ -803,15 +803,15 @@ impl<P: Provider, C: KeyCustody, S: AtomicState<EndpointState>> Endpoint<Initiat
             let prekey_digest = prekey_transcript_digest(&self.provider, &packet)?;
             let hybrid = HybridSecrets::derive(&self.provider, &x, &kem, &prekey_digest, &core)?;
             let confirmation = hybrid.client_confirmation(&self.provider, &core)?;
-            if confirmation.len() != 52 {
+            if confirmation.len() != 54 {
                 return Err(handshake_error());
             }
             packet
                 .client_confirm_ciphertext
-                .copy_from_slice(&confirmation[..36]);
+                .copy_from_slice(&confirmation[..38]);
             packet
                 .client_confirm_tag
-                .copy_from_slice(&confirmation[36..]);
+                .copy_from_slice(&confirmation[38..]);
             let transcript = first_packet_digest(&self.provider, &packet)?;
             let context = session_context(&self.provider, &self.line, &transcript, &packet)?;
             let ratchet = RatchetState::initiator(
@@ -1402,7 +1402,7 @@ fn ensure_live(state: &EndpointState) -> Result<(), Error> {
 }
 
 fn pending_id<P: Provider>(provider: &P, kind: &[u8], bytes: &[u8]) -> PendingId {
-    let digest = provider.sha256(&[b"LICOARC-V1/PENDING-ID\0".as_slice(), kind, bytes].concat());
+    let digest = provider.sha256(&[b"CORDINARY-V1/PENDING-ID\0".as_slice(), kind, bytes].concat());
     PendingId::from_token(u128::from_be_bytes(
         digest[..16].try_into().expect("fixed digest prefix"),
     ))
@@ -1539,7 +1539,7 @@ fn verify_dual<P: Provider>(
 
 fn bundle_signature_input(bundle: &PrekeyBundle) -> Result<Vec<u8>, Error> {
     Ok([
-        b"LICOARC-V1/PREKEY-BUNDLE/SIGN\0".as_slice(),
+        b"CORDINARY-V1/PREKEY-BUNDLE/SIGN\0".as_slice(),
         &bundle_unsigned(bundle)?,
     ]
     .concat())
@@ -1768,7 +1768,7 @@ fn prekey_transcript_digest<P: Provider>(
     ]))?;
     Ok(provider.sha256(
         &[
-            b"LICOARC-V1/PREKEY-TRANSCRIPT/DIGEST\0".as_slice(),
+            b"CORDINARY-V1/PREKEY-TRANSCRIPT/DIGEST\0".as_slice(),
             &encoded,
         ]
         .concat(),
@@ -1791,7 +1791,7 @@ fn handshake_core<P: Provider>(provider: &P, packet: &FirstPacket) -> Result<[u8
     ]))?;
     Ok(provider.sha256(
         &[
-            b"LICOARC-V1/HANDSHAKE-TRANSCRIPT/DIGEST\0".as_slice(),
+            b"CORDINARY-V1/HANDSHAKE-TRANSCRIPT/DIGEST\0".as_slice(),
             &encoded,
         ]
         .concat(),
@@ -1812,7 +1812,7 @@ pub(crate) fn verify_handshake_authentication<P: Provider>(
         return Err(handshake_error());
     }
     let input = [
-        b"LICOARC-V1/HANDSHAKE/INITIATOR-SIGN\0".as_slice(),
+        b"CORDINARY-V1/HANDSHAKE/INITIATOR-SIGN\0".as_slice(),
         &handshake_core(provider, packet)?,
     ]
     .concat();
@@ -1828,7 +1828,7 @@ pub(crate) fn verify_handshake_authentication<P: Provider>(
 fn first_packet_digest<P: Provider>(provider: &P, packet: &FirstPacket) -> Result<[u8; 32], Error> {
     Ok(provider.sha256(
         &[
-            b"LICOARC-V1/HANDSHAKE-TRANSCRIPT/DIGEST\0".as_slice(),
+            b"CORDINARY-V1/HANDSHAKE-TRANSCRIPT/DIGEST\0".as_slice(),
             &encode_first_packet(packet)?,
         ]
         .concat(),
@@ -1851,7 +1851,7 @@ fn session_context<P: Provider>(
         CborValue::Bytes(packet.responder_user_authority_state_digest.to_vec()),
         CborValue::Unsigned(packet.prekey.pair_sequence),
     ]))?;
-    Ok(provider.sha256(&[b"LICOARC-V1/SESSION/CONTEXT\0".as_slice(), &encoded].concat()))
+    Ok(provider.sha256(&[b"CORDINARY-V1/SESSION/CONTEXT\0".as_slice(), &encoded].concat()))
 }
 
 fn accept_unsigned_value(accept: &SessionAccept) -> CborValue {

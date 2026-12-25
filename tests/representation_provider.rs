@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use licoarc::{
+use cordinary::{
     ErrorCode,
     encoding::{CborValue, decode, encode},
     provider::{DigestProvider, RustCryptoProvider},

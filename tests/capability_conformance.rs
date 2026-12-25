@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use licoarc::{
+use cordinary::{
     ErrorCode,
     encoding::CborValue,
     governance::{
@@ -272,7 +272,7 @@ fn mailbox_frames_round_trip_through_the_closed_grammar() {
     let result = StationFrame::Result {
         request_id: 42,
         outcome: TransportOutcome::Transient,
-        failure_class: Some(licoarc::transport::FailureClass::MailboxFull),
+        failure_class: Some(cordinary::transport::FailureClass::MailboxFull),
         retry_after_ms: Some(5_000),
     };
     assert_eq!(
@@ -302,7 +302,7 @@ fn mailbox_frames_round_trip_through_the_closed_grammar() {
         (0, CborValue::Unsigned(20)),
         (9, CborValue::Unsigned(1)),
     ]));
-    assert!(StationFrame::decode(&licoarc::encoding::encode(&extra).unwrap()).is_err());
+    assert!(StationFrame::decode(&cordinary::encoding::encode(&extra).unwrap()).is_err());
 
     // Missing label and wrong bstr size reject.
     let short_key = CborValue::Map(BTreeMap::from([
@@ -310,9 +310,9 @@ fn mailbox_frames_round_trip_through_the_closed_grammar() {
         (1, CborValue::Bytes(vec![0; 31])),
         (2, CborValue::Bytes(vec![0; 64])),
     ]));
-    assert!(ClientFrame::decode(&licoarc::encoding::encode(&short_key).unwrap()).is_err());
+    assert!(ClientFrame::decode(&cordinary::encoding::encode(&short_key).unwrap()).is_err());
     let missing = CborValue::Map(BTreeMap::from([(0, CborValue::Unsigned(1))]));
-    assert!(ClientFrame::decode(&licoarc::encoding::encode(&missing).unwrap()).is_err());
+    assert!(ClientFrame::decode(&cordinary::encoding::encode(&missing).unwrap()).is_err());
 
     // Packet bounds: empty and over-limit packets reject.
     assert!(
@@ -328,7 +328,7 @@ fn mailbox_frames_round_trip_through_the_closed_grammar() {
         ClientFrame::Send {
             request_id: 1,
             handle: [0; 32],
-            packet: vec![0; licoarc::transport::MAX_PACKET_BYTES + 1],
+            packet: vec![0; cordinary::transport::MAX_PACKET_BYTES + 1],
         }
         .encode()
         .is_err()

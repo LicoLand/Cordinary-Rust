@@ -36,10 +36,10 @@ const CONFORMANCE_JSON_LIMITS: JsonLimits = JsonLimits {
     max_string_bytes: 1_048_576,
 };
 const EXPECTED_BUNDLE_DIGEST: &str =
-    "65b38ea1708a5f2668f90813088c54c55e5cbf9f56c3ed100e4d56e2973e57d6";
-const EXPECTED_LINE_ID: &str = "e41920808f7167bd22e433ebe670257a42ced0d0bc4e4fdc16be63a2346ebf18";
+    "3ca611ad70af89be5008e37573091334316d36a98e285e12b105a155ed1c3c39";
+const EXPECTED_LINE_ID: &str = "5151328f0f13d400ff6074568f69a2d20135d230e9ebb4e41445a75617fdca76";
 const EXPECTED_PROFILE_ID: &str =
-    "4b7d575f397862f9031e44b716921e86c410b5facf379bde21955922b0d58a17";
+    "8d3dbf7e913fc51e24864a7c527fa524e588a5a14180a23ed7a930d295c3134a";
 
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct SnapshotDigest([u8; 32]);
@@ -264,8 +264,8 @@ struct SourceManifest {
 
 impl Bundle {
     fn verify(self) -> Result<VerifiedProtocolLine, Error> {
-        if self.artifact_version != "licoarc.bundle.v1"
-            || self.wire_id != "licoarc.protocol-line.v1"
+        if self.artifact_version != "cordinary.bundle.v1"
+            || self.wire_id != "cordinary.protocol-line.v1"
             || self.generation != 1
             || self.digest_algorithm != "sha256"
             || self.lifecycle != "Candidate"
@@ -311,7 +311,7 @@ impl Bundle {
         let manifest: LineManifest = serde_json::from_value(manifest_value.clone())
             .map_err(|_| admission(ErrorCode::InvalidAuthorityInput))?;
         if manifest.schema != "https://json-schema.org/draft/2020-12/schema"
-            || manifest.manifest_version != "licoarc.protocol-line-manifest.v1"
+            || manifest.manifest_version != "cordinary.protocol-line-manifest.v1"
             || manifest.wire_id != self.wire_id
             || manifest.generation != self.generation
             || manifest.lifecycle != self.lifecycle
@@ -525,13 +525,13 @@ fn source_manifest_paths(
     )
     .map_err(|_| admission(ErrorCode::InvalidAuthorityInput))?;
     let expected_id = if path == "spec/v1/foundation/source-manifest.json" {
-        "https://licoarc.com/spec/v1/schemas/source-manifest.schema.json".to_owned()
+        "https://cordinary.org/spec/v1/schemas/source-manifest.schema.json".to_owned()
     } else {
-        format!("https://licoarc.com/{path}")
+        format!("https://cordinary.org/{path}")
     };
     if source_manifest.schema != "https://json-schema.org/draft/2020-12/schema"
         || source_manifest.id != expected_id
-        || !source_manifest.manifest_version.starts_with("licoarc.")
+        || !source_manifest.manifest_version.starts_with("cordinary.")
         || source_manifest.lifecycle != "Candidate"
         || source_manifest
             .artifact_version
@@ -649,7 +649,7 @@ fn verify_current_stable_sources(
         .and_then(Value::as_array)
         .ok_or_else(|| admission(ErrorCode::InvalidAuthorityInput))?;
     let mut matching_lines = line_records.iter().filter(|value| {
-        value.get("wireId").and_then(Value::as_str) == Some("licoarc.protocol-line.v1")
+        value.get("wireId").and_then(Value::as_str) == Some("cordinary.protocol-line.v1")
             && value.get("generation").and_then(Value::as_u64) == Some(1)
     });
     let line = matching_lines
@@ -900,7 +900,7 @@ pub(crate) fn compute_profile_content_identity(
         text_array(stable_claims),
         text_array(stable_non_claims),
     ]);
-    let bytes = semantic_bytes(b"LICOARC/PROFILE-CONTENT-IDENTITY/V1\0", &projection);
+    let bytes = semantic_bytes(b"CORDINARY/PROFILE-CONTENT-IDENTITY/V1\0", &projection);
     Ok(provider.sha256(&bytes))
 }
 
@@ -924,7 +924,10 @@ fn verify_line_identity(
         text_array(stable_claims),
         SemanticCbor::Bytes(canonical_json(&session_rules)?.into_bytes()),
     ]);
-    let actual = semantic_digest(b"LICOARC/PROTOCOL-LINE-CONTENT-IDENTITY/V1\0", &projection);
+    let actual = semantic_digest(
+        b"CORDINARY/PROTOCOL-LINE-CONTENT-IDENTITY/V1\0",
+        &projection,
+    );
     if hex(&actual) != EXPECTED_LINE_ID {
         return Err(admission(ErrorCode::ContentIdentityMismatch));
     }
@@ -957,7 +960,7 @@ fn verify_protection_bounds(
             != Some(crate::protection::MAX_SESSION_ACCEPT_BYTES as u64)
         || !admitted.contains_key("MAX_RECORD_AAD_BYTES")
         || !admitted.contains_key("MAX_RATCHET_HEADER_BYTES")
-        || 22_u64
+        || 24_u64
             .checked_add(32)
             .and_then(|v| v.checked_add(admitted["MAX_RATCHET_HEADER_BYTES"]))
             != Some(admitted["MAX_RECORD_AAD_BYTES"])
@@ -1486,7 +1489,7 @@ impl<'de> Visitor<'de> for BundleVisitor {
     type Value = Bundle;
 
     fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        formatter.write_str("the closed LicoArc authority bundle envelope")
+        formatter.write_str("the closed Cordinary authority bundle envelope")
     }
 
     fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Bundle, A::Error> {

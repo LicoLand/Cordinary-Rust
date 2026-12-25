@@ -1,4 +1,4 @@
-use licoarc::{
+use cordinary::{
     Error, ErrorCode, Stage,
     state::{
         ApplicationEffects, AtomicState, Commit, CustodyRef, Ed25519Signing, KeyCustody,

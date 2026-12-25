@@ -1,11 +1,11 @@
 use std::{env, fs};
 
-use licoarc::{AuthorityBundle, ErrorCode};
+use cordinary::{AuthorityBundle, ErrorCode};
 use serde_json::Value;
 
-const BUNDLE_DIGEST: &str = "65b38ea1708a5f2668f90813088c54c55e5cbf9f56c3ed100e4d56e2973e57d6";
-const LINE_ID: &str = "e41920808f7167bd22e433ebe670257a42ced0d0bc4e4fdc16be63a2346ebf18";
-const PROFILE_ID: &str = "4b7d575f397862f9031e44b716921e86c410b5facf379bde21955922b0d58a17";
+const BUNDLE_DIGEST: &str = "3ca611ad70af89be5008e37573091334316d36a98e285e12b105a155ed1c3c39";
+const LINE_ID: &str = "5151328f0f13d400ff6074568f69a2d20135d230e9ebb4e41445a75617fdca76";
+const PROFILE_ID: &str = "8d3dbf7e913fc51e24864a7c527fa524e588a5a14180a23ed7a930d295c3134a";
 
 #[test]
 fn exact_explicit_candidate_complete_bundle_is_admitted() {
@@ -16,7 +16,7 @@ fn exact_explicit_candidate_complete_bundle_is_admitted() {
         line.snapshot_digest().as_bytes(),
         &decode_digest(BUNDLE_DIGEST)
     );
-    assert_eq!(line.wire_id(), "licoarc.protocol-line.v1");
+    assert_eq!(line.wire_id(), "cordinary.protocol-line.v1");
     assert_eq!(line.generation(), 1);
     assert_eq!(line.protocol_line_id(), &decode_digest(LINE_ID));
     assert_eq!(line.protection_profile_id(), &decode_digest(PROFILE_ID));
@@ -120,7 +120,7 @@ fn path_scoped_source_bounds_reject_before_content_addressing() {
 
 #[test]
 fn duplicate_members_and_trailing_bytes_are_rejected_before_admission() {
-    let duplicate = br#"{"artifactVersion":"licoarc.bundle.v1","artifactVersion":"other"}"#;
+    let duplicate = br#"{"artifactVersion":"cordinary.bundle.v1","artifactVersion":"other"}"#;
     assert_eq!(
         AuthorityBundle::new(duplicate).admit().unwrap_err().code,
         ErrorCode::InvalidAuthorityInput
@@ -135,8 +135,8 @@ fn duplicate_members_and_trailing_bytes_are_rejected_before_admission() {
 }
 
 fn authority_bytes() -> Vec<u8> {
-    let path = env::var_os("LICOARC_AUTHORITY_BUNDLE")
-        .expect("LICOARC_AUTHORITY_BUNDLE must name the explicit read-only bundle");
+    let path = env::var_os("CORDINARY_AUTHORITY_BUNDLE")
+        .expect("CORDINARY_AUTHORITY_BUNDLE must name the explicit read-only bundle");
     fs::read(path).expect("explicit authority bundle must be readable")
 }
 

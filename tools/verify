@@ -2,12 +2,12 @@
 set -eu
 
 if [ "$#" -ne 1 ]; then
-  echo "usage: tools/verify <explicit-licoarc-bundle>" >&2
+  echo "usage: tools/verify <explicit-cordinary-bundle>" >&2
   exit 64
 fi
 
-LICOARC_AUTHORITY_BUNDLE=$1
-export LICOARC_AUTHORITY_BUNDLE
+CORDINARY_AUTHORITY_BUNDLE=$1
+export CORDINARY_AUTHORITY_BUNDLE
 
 cargo fmt --all --check
 cargo clippy --locked --all-targets -- -D warnings

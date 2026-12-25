@@ -1,7 +1,7 @@
 # Cordinary fuzz targets
 
 libFuzzer targets over the crate's untrusted-input decoders. The directory is a
-standalone `cargo-fuzz` crate: it is not part of the `licoarc` package targets,
+standalone `cargo-fuzz` crate: it is not part of the `cordinary` package targets,
 so `tools/verify` is unaffected.
 
 | Target | Surface |
