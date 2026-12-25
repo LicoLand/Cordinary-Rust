@@ -100,8 +100,8 @@ pub struct ConformanceRegistry {
 impl ConformanceRegistry {
     pub fn from_protocol_line(line: &VerifiedProtocolLine) -> Result<Self, Error> {
         let aggregate: Aggregate = value_as(line.source("conformance/v1/manifest.json")?)?;
-        if aggregate.schema != "https://licoarc.com/spec/schemas/conformance-manifest.schema.json"
-            || aggregate.manifest_version != "licoarc.conformance-manifest.v1"
+        if aggregate.schema != "https://cordinary.org/spec/schemas/conformance-manifest.schema.json"
+            || aggregate.manifest_version != "cordinary.conformance-manifest.v1"
             || aggregate.wire_id != line.wire_id()
             || aggregate.generation != line.generation()
             || aggregate.protocol_line_id != hex(line.protocol_line_id())
@@ -256,8 +256,9 @@ fn load_corpus(
     source_bindings: &mut BTreeMap<String, String>,
 ) -> Result<(), Error> {
     let manifest: CorpusManifest = value_as(line.source(manifest_path)?)?;
-    if manifest.schema != "https://licoarc.com/spec/schemas/conformance-corpus-manifest.schema.json"
-        || manifest.manifest_version != "licoarc.conformance-corpus-manifest.v1"
+    if manifest.schema
+        != "https://cordinary.org/spec/schemas/conformance-corpus-manifest.schema.json"
+        || manifest.manifest_version != "cordinary.conformance-corpus-manifest.v1"
         || manifest.envelope_paths.len() != 1
         || manifest.case_count == 0
         || manifest.operation_ids.is_empty()
@@ -269,8 +270,8 @@ fn load_corpus(
         return Err(conformance(ErrorCode::SourceClosureMismatch));
     }
     let envelope: Envelope = value_as(line.source(&manifest.envelope_paths[0])?)?;
-    if envelope.schema != "https://licoarc.com/spec/schemas/conformance-envelope.schema.json"
-        || envelope.envelope_version != "licoarc.conformance-envelope.v1"
+    if envelope.schema != "https://cordinary.org/spec/schemas/conformance-envelope.schema.json"
+        || envelope.envelope_version != "cordinary.conformance-envelope.v1"
         || envelope.corpus_id != manifest.corpus_id
         || envelope.cases.len() != manifest.case_count
     {
@@ -282,8 +283,8 @@ fn load_corpus(
     }
     let mut observed = BTreeSet::new();
     for case in envelope.cases {
-        if case.schema != "https://licoarc.com/spec/schemas/conformance-case.schema.json"
-            || case.case_version != "licoarc.conformance-case.v1"
+        if case.schema != "https://cordinary.org/spec/schemas/conformance-case.schema.json"
+            || case.case_version != "cordinary.conformance-case.v1"
             || !case_ids.insert(case.id.clone())
             || !declared.contains(&case.target.operation_id)
         {
@@ -384,7 +385,7 @@ impl AggregateCorpus {
         if self.definition_status != "COMPLETE"
             || !self.complete
             || self.source_digest.len() != 64
-            || (self.capability_id == "licoarc.pairwise-protection.v1")
+            || (self.capability_id == "cordinary.pairwise-protection.v1")
                 != (self.protection_profile_ids.len() == 1)
         {
             return Err(conformance(ErrorCode::SourceClosureMismatch));
@@ -505,7 +506,7 @@ mod fixed_v1_handshake_tests {
 
     #[test]
     fn fixed_v1_handshake_vectors_and_maximum_wire() {
-        let path = std::env::var_os("LICOARC_AUTHORITY_BUNDLE")
+        let path = std::env::var_os("CORDINARY_AUTHORITY_BUNDLE")
             .expect("explicit authority bundle required");
         let bytes = std::fs::read(path).expect("authority bundle must be readable");
         let line = AuthorityBundle::new(&bytes)
@@ -516,7 +517,7 @@ mod fixed_v1_handshake_tests {
             .cases
             .iter()
             .filter(|case| {
-                case.operation_id == "licoarc.protection.verify-handshake-authentication.v1"
+                case.operation_id == "cordinary.protection.verify-handshake-authentication.v1"
             })
             .collect();
         assert_eq!(cases.len(), 5);

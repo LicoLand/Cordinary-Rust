@@ -18,7 +18,7 @@ pub const MAX_SKIPPED_KEYS: usize = 1_024;
 pub const MAX_PLAINTEXT_BYTES: usize = 524_224;
 pub const MAX_PROTECTED_PACKET_BYTES: usize = 524_288;
 pub const MAX_SESSION_ACCEPT_BYTES: usize = 221;
-pub const MAX_FIRST_PACKET_BYTES: usize = 9_655;
+pub const MAX_FIRST_PACKET_BYTES: usize = 9_657;
 
 pub fn validate_authority_session_binding(
     initiator_authority_digest: Option<[u8; 32]>,
@@ -40,20 +40,20 @@ pub fn validate_authority_session_binding(
     Ok(())
 }
 
-const D_HYBRID_EXTRACT_SALT: &[u8] = b"LICOARC-V1/HYBRID/EXTRACT-SALT\0";
-const D_HYBRID_ROOT: &[u8] = b"LICOARC-V1/HYBRID/ROOT\0";
-const D_CLIENT_KEY: &[u8] = b"LICOARC-V1/HANDSHAKE/CLIENT-CONFIRM-KEY\0";
-const D_CLIENT_NONCE: &[u8] = b"LICOARC-V1/HANDSHAKE/CLIENT-CONFIRM-NONCE\0";
-const D_ACCEPT_KEY: &[u8] = b"LICOARC-V1/HANDSHAKE/SESSION-ACCEPT-KEY\0";
-const D_INITIAL_ROOT: &[u8] = b"LICOARC-V1/RATCHET/ROOT/INITIAL\0";
-const D_CHAIN_I2R: &[u8] = b"LICOARC-V1/RATCHET/CHAIN/I2R\0";
-const D_CHAIN_R2I: &[u8] = b"LICOARC-V1/RATCHET/CHAIN/R2I\0";
-const D_ROOT_I2R: &[u8] = b"LICOARC-V1/RATCHET/ROOT/I2R\0";
-const D_ROOT_R2I: &[u8] = b"LICOARC-V1/RATCHET/ROOT/R2I\0";
-const D_MESSAGE_KEY: &[u8] = b"LICOARC-V1/RATCHET/MESSAGE-KEY\0";
-const D_NEXT_CHAIN: &[u8] = b"LICOARC-V1/RATCHET/NEXT-CHAIN\0";
-const D_NONCE: &[u8] = b"LICOARC-V1/RATCHET/NONCE\0";
-const D_RECORD_AAD: &[u8] = b"LICOARC-V1/RECORD/AAD\0";
+const D_HYBRID_EXTRACT_SALT: &[u8] = b"CORDINARY-V1/HYBRID/EXTRACT-SALT\0";
+const D_HYBRID_ROOT: &[u8] = b"CORDINARY-V1/HYBRID/ROOT\0";
+const D_CLIENT_KEY: &[u8] = b"CORDINARY-V1/HANDSHAKE/CLIENT-CONFIRM-KEY\0";
+const D_CLIENT_NONCE: &[u8] = b"CORDINARY-V1/HANDSHAKE/CLIENT-CONFIRM-NONCE\0";
+const D_ACCEPT_KEY: &[u8] = b"CORDINARY-V1/HANDSHAKE/SESSION-ACCEPT-KEY\0";
+const D_INITIAL_ROOT: &[u8] = b"CORDINARY-V1/RATCHET/ROOT/INITIAL\0";
+const D_CHAIN_I2R: &[u8] = b"CORDINARY-V1/RATCHET/CHAIN/I2R\0";
+const D_CHAIN_R2I: &[u8] = b"CORDINARY-V1/RATCHET/CHAIN/R2I\0";
+const D_ROOT_I2R: &[u8] = b"CORDINARY-V1/RATCHET/ROOT/I2R\0";
+const D_ROOT_R2I: &[u8] = b"CORDINARY-V1/RATCHET/ROOT/R2I\0";
+const D_MESSAGE_KEY: &[u8] = b"CORDINARY-V1/RATCHET/MESSAGE-KEY\0";
+const D_NEXT_CHAIN: &[u8] = b"CORDINARY-V1/RATCHET/NEXT-CHAIN\0";
+const D_NONCE: &[u8] = b"CORDINARY-V1/RATCHET/NONCE\0";
+const D_RECORD_AAD: &[u8] = b"CORDINARY-V1/RECORD/AAD\0";
 
 #[derive(Clone, Eq, PartialEq)]
 struct Secret([u8; 32]);
@@ -155,7 +155,7 @@ impl HybridSecrets {
             &self.client_confirm_key.0,
             &self.client_confirm_nonce,
             handshake_core_digest,
-            b"LICOARC-V1/HANDSHAKE/CLIENT-CONFIRM\0",
+            b"CORDINARY-V1/HANDSHAKE/CLIENT-CONFIRM\0",
         )
     }
 
@@ -173,7 +173,7 @@ impl HybridSecrets {
                 confirmation,
             )
             .map_err(|_| handshake_rejected())?;
-        if plaintext != b"LICOARC-V1/HANDSHAKE/CLIENT-CONFIRM\0" {
+        if plaintext != b"CORDINARY-V1/HANDSHAKE/CLIENT-CONFIRM\0" {
             return Err(handshake_rejected());
         }
         Ok(())
@@ -187,7 +187,7 @@ impl HybridSecrets {
         provider.hmac_sha256(
             &self.session_accept_key.0,
             &[
-                b"LICOARC-V1/HANDSHAKE/SESSION-ACCEPT-MAC\0",
+                b"CORDINARY-V1/HANDSHAKE/SESSION-ACCEPT-MAC\0",
                 unsigned_accept,
             ]
             .concat(),
@@ -204,7 +204,7 @@ impl HybridSecrets {
             .hmac_sha256_verify(
                 &self.session_accept_key.0,
                 &[
-                    b"LICOARC-V1/HANDSHAKE/SESSION-ACCEPT-MAC\0".as_slice(),
+                    b"CORDINARY-V1/HANDSHAKE/SESSION-ACCEPT-MAC\0".as_slice(),
                     unsigned_accept,
                 ]
                 .concat(),

@@ -1,4 +1,4 @@
-use licoarc::provider::{
+use cordinary::provider::{
     AeadProvider, AgreementProvider, DigestProvider, KdfProvider, ML_DSA_65_PUBLIC_KEY_BYTES,
     ML_DSA_65_SIGNATURE_BYTES, ML_KEM_768_CIPHERTEXT_BYTES, ML_KEM_768_PUBLIC_KEY_BYTES,
     RustCryptoProvider, SignatureProvider,
@@ -30,7 +30,7 @@ fn sha256_matches_its_public_vector_and_kdf_mac_verify_runtime_keys() {
 
     let salt = random::<32>();
     let ikm = random::<32>();
-    let info = b"licoarc-provider-contract";
+    let info = b"cordinary-provider-contract";
     let mut okm = [0_u8; 42];
     provider
         .hkdf_sha256(&salt, &ikm, info, &mut okm)
@@ -47,7 +47,7 @@ fn sha256_matches_its_public_vector_and_kdf_mac_verify_runtime_keys() {
     assert_ne!(okm, other, "distinct IKM must derive distinct output");
 
     let mac_key = random::<32>();
-    let message = b"licoarc-provider-contract";
+    let message = b"cordinary-provider-contract";
     let mac = provider
         .hmac_sha256(&mac_key, message)
         .expect("runtime key must authenticate");

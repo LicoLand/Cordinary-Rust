@@ -276,9 +276,9 @@ impl GroupState {
         let state_digest = self.digest(digest_provider)?;
         let shared_payload: Arc<[u8]> = Arc::from(payload);
         let mut projection_prefix = Vec::with_capacity(
-            b"LICOARC-GROUP-PROJECTION\0".len() + state_digest.len() + message_id.len(),
+            b"CORDINARY-GROUP-PROJECTION\0".len() + state_digest.len() + message_id.len(),
         );
-        projection_prefix.extend_from_slice(b"LICOARC-GROUP-PROJECTION\0");
+        projection_prefix.extend_from_slice(b"CORDINARY-GROUP-PROJECTION\0");
         projection_prefix.extend_from_slice(&state_digest);
         projection_prefix.extend_from_slice(&message_id);
         Ok(recipients
@@ -323,8 +323,8 @@ impl GroupState {
             state.insert(2, CborValue::Bytes(previous.to_vec()));
         }
         let encoded = encoding::encode(&CborValue::Map(state))?;
-        let mut input = Vec::with_capacity(b"LICOARC-GROUP-STATE\0".len() + encoded.len());
-        input.extend_from_slice(b"LICOARC-GROUP-STATE\0");
+        let mut input = Vec::with_capacity(b"CORDINARY-GROUP-STATE\0".len() + encoded.len());
+        input.extend_from_slice(b"CORDINARY-GROUP-STATE\0");
         input.extend_from_slice(&encoded);
         Ok(digest_provider.sha256(&input))
     }
@@ -424,8 +424,8 @@ pub fn transition_digest(
     canonical_transition: &CborValue,
 ) -> Result<[u8; 32], Error> {
     let encoded = encoding::encode(canonical_transition)?;
-    let mut input = Vec::with_capacity(b"LICOARC-GROUP-TRANSITION\0".len() + encoded.len());
-    input.extend_from_slice(b"LICOARC-GROUP-TRANSITION\0");
+    let mut input = Vec::with_capacity(b"CORDINARY-GROUP-TRANSITION\0".len() + encoded.len());
+    input.extend_from_slice(b"CORDINARY-GROUP-TRANSITION\0");
     input.extend_from_slice(&encoded);
     Ok(digest_provider.sha256(&input))
 }

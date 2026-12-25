@@ -88,6 +88,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
 
 [[package]]
+name = "cordinary"
+version = "0.2.0"
+dependencies = [
+ "chacha20poly1305",
+ "ed25519-dalek",
+ "getrandom",
+ "hkdf",
+ "hmac",
+ "ml-dsa",
+ "ml-kem",
+ "ryu-js",
+ "serde",
+ "serde_json",
+ "sha2",
+ "x25519-dalek",
+ "zeroize",
+]
+
+[[package]]
 name = "cpufeatures"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -272,25 +291,6 @@ name = "libc"
 version = "0.2.189"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
-
-[[package]]
-name = "licoarc"
-version = "0.2.0"
-dependencies = [
- "chacha20poly1305",
- "ed25519-dalek",
- "getrandom",
- "hkdf",
- "hmac",
- "ml-dsa",
- "ml-kem",
- "ryu-js",
- "serde",
- "serde_json",
- "sha2",
- "x25519-dalek",
- "zeroize",
-]
 
 [[package]]
 name = "memchr"

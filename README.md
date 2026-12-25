@@ -30,7 +30,7 @@ To require complete conformance against an authority candidate, supply its
 bundle explicitly:
 
 ```sh
-tools/verify <explicit-licoarc-bundle>
+tools/verify <explicit-cordinary-bundle>
 ```
 
 The verifier does not discover or invoke another implementation. The current

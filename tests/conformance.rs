@@ -1,11 +1,11 @@
 use std::collections::BTreeSet;
 
-use licoarc::{AuthorityBundle, conformance::ConformanceRegistry, provider::RustCryptoProvider};
+use cordinary::{AuthorityBundle, conformance::ConformanceRegistry, provider::RustCryptoProvider};
 
 #[test]
 fn exact_complete_standalone_conformance() {
-    let path = std::env::var_os("LICOARC_AUTHORITY_BUNDLE")
-        .expect("LICOARC_AUTHORITY_BUNDLE must name the explicit read-only bundle");
+    let path = std::env::var_os("CORDINARY_AUTHORITY_BUNDLE")
+        .expect("CORDINARY_AUTHORITY_BUNDLE must name the explicit read-only bundle");
     let bytes = std::fs::read(path).expect("explicit authority bundle must be readable");
     let line = AuthorityBundle::new(&bytes)
         .admit()

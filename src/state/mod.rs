@@ -28,18 +28,18 @@ pub enum MlKemEncapsulationEntropy {}
 /// non-serializable and redacted.
 ///
 /// ```compile_fail
-/// use licoarc::state::{SecretHandle, X25519Private};
+/// use cordinary::state::{SecretHandle, X25519Private};
 /// let _ = SecretHandle::<X25519Private> { id: 1, purpose: core::marker::PhantomData };
 /// ```
 ///
 /// ```compile_fail
-/// use licoarc::state::{SecretHandle, X25519Private};
+/// use cordinary::state::{SecretHandle, X25519Private};
 /// fn requires_copy<T: Copy>() {}
 /// requires_copy::<SecretHandle<X25519Private>>();
 /// ```
 ///
 /// ```compile_fail
-/// use licoarc::state::{SecretHandle, X25519Private};
+/// use cordinary::state::{SecretHandle, X25519Private};
 /// use serde::Serialize;
 /// fn requires_serialize<T: Serialize>() {}
 /// requires_serialize::<SecretHandle<X25519Private>>();
@@ -83,13 +83,13 @@ impl<P> fmt::Debug for SecretHandle<P> {
 /// caller must preserve its lifecycle in the coupled custody backend.
 ///
 /// ```compile_fail
-/// use licoarc::state::{StagedSecretHandle, X25519Private};
+/// use cordinary::state::{StagedSecretHandle, X25519Private};
 /// fn requires_copy<T: Copy>() {}
 /// requires_copy::<StagedSecretHandle<X25519Private>>();
 /// ```
 ///
 /// ```compile_fail
-/// use licoarc::state::{StagedSecretHandle, X25519Private};
+/// use cordinary::state::{StagedSecretHandle, X25519Private};
 /// use serde::Serialize;
 /// fn requires_serialize<T: Serialize>() {}
 /// requires_serialize::<StagedSecretHandle<X25519Private>>();

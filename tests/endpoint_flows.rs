@@ -4,7 +4,7 @@ use std::{
     rc::Rc,
 };
 
-use licoarc::{
+use cordinary::{
     AuthorityBundle, Error, ErrorCode, Stage,
     endpoint::{
         CapabilityRuntime, CompleteCapabilityFlow, Endpoint, EndpointState, IdentityPublic,
@@ -558,7 +558,7 @@ impl TrustFacts for FixedTrust {
     }
 }
 
-fn trusted(line: &licoarc::VerifiedProtocolLine, identity: &IdentityPublic) -> TrustedIdentity {
+fn trusted(line: &cordinary::VerifiedProtocolLine, identity: &IdentityPublic) -> TrustedIdentity {
     TrustedIdentity::resolve(
         line,
         &FixedTrust {
@@ -584,9 +584,9 @@ fn identity(custody: &mut TestCustody, marker: u8) -> (IdentityPublic, IdentityS
     )
 }
 
-fn authority() -> licoarc::VerifiedProtocolLine {
-    let bundle = std::env::var_os("LICOARC_AUTHORITY_BUNDLE")
-        .expect("LICOARC_AUTHORITY_BUNDLE must name the explicit read-only bundle");
+fn authority() -> cordinary::VerifiedProtocolLine {
+    let bundle = std::env::var_os("CORDINARY_AUTHORITY_BUNDLE")
+        .expect("CORDINARY_AUTHORITY_BUNDLE must name the explicit read-only bundle");
     let bytes = std::fs::read(bundle).expect("explicit authority bundle must be readable");
     AuthorityBundle::new(&bytes)
         .admit()
@@ -1060,8 +1060,8 @@ fn handshake_and_confirmation() {
         ));
         assert_eq!(lifecycle.aborted_x25519, vec![99]);
     }
-    let wire = licoarc::endpoint::encode_first_packet(&first).unwrap();
-    let first = licoarc::endpoint::decode_first_packet(&wire).unwrap();
+    let wire = cordinary::endpoint::encode_first_packet(&first).unwrap();
+    let first = cordinary::endpoint::decode_first_packet(&wire).unwrap();
     for slot in 0..3 {
         let mut substituted = initiator_identity.clone();
         match slot {
@@ -1169,8 +1169,8 @@ fn handshake_and_confirmation() {
         assert_eq!(lifecycle.adopted, mutations_before_changed_replay.0);
         assert_eq!(lifecycle.deleted, mutations_before_changed_replay.1);
     }
-    let wire = licoarc::endpoint::encode_session_accept(&accept).unwrap();
-    let accept = licoarc::endpoint::decode_session_accept(&wire).unwrap();
+    let wire = cordinary::endpoint::encode_session_accept(&accept).unwrap();
+    let accept = cordinary::endpoint::decode_session_accept(&wire).unwrap();
     initiator.verify_session_accept(&accept).unwrap();
     let i2r = initiator.send_record(b"opaque-i2r", None).unwrap();
     assert_eq!(initiator.retry_record().unwrap(), i2r);
@@ -1256,7 +1256,7 @@ fn handshake_and_confirmation() {
 
 #[test]
 fn session_accept_wire_codec_is_closed_bounded_and_canonical() {
-    let accept = licoarc::endpoint::SessionAccept {
+    let accept = cordinary::endpoint::SessionAccept {
         transcript_digest: [1; 32],
         session_context_digest: [2; 32],
         initiator_user_authority_state_digest: [3; 32],
@@ -1265,37 +1265,37 @@ fn session_accept_wire_codec_is_closed_bounded_and_canonical() {
         pair_sequence: 7,
         mac: [6; 32],
     };
-    let wire = licoarc::endpoint::encode_session_accept(&accept).unwrap();
-    assert!(wire.len() <= licoarc::protection::MAX_SESSION_ACCEPT_BYTES);
+    let wire = cordinary::endpoint::encode_session_accept(&accept).unwrap();
+    assert!(wire.len() <= cordinary::protection::MAX_SESSION_ACCEPT_BYTES);
     assert_eq!(
-        licoarc::endpoint::decode_session_accept(&wire).unwrap(),
+        cordinary::endpoint::decode_session_accept(&wire).unwrap(),
         accept
     );
     let mut zero_sequence = accept.clone();
     zero_sequence.pair_sequence = 0;
-    assert!(licoarc::endpoint::encode_session_accept(&zero_sequence).is_err());
+    assert!(cordinary::endpoint::encode_session_accept(&zero_sequence).is_err());
     for mutated in [
         Vec::new(),
         wire[..wire.len() - 1].to_vec(),
         [wire.clone(), vec![0x00]].concat(),
-        vec![0xf6; licoarc::protection::MAX_SESSION_ACCEPT_BYTES + 1],
+        vec![0xf6; cordinary::protection::MAX_SESSION_ACCEPT_BYTES + 1],
     ] {
-        assert!(licoarc::endpoint::decode_session_accept(&mutated).is_err());
+        assert!(cordinary::endpoint::decode_session_accept(&mutated).is_err());
     }
-    let extra_label = licoarc::encoding::encode(&licoarc::encoding::CborValue::Map(
+    let extra_label = cordinary::encoding::encode(&cordinary::encoding::CborValue::Map(
         std::collections::BTreeMap::from([
-            (0, licoarc::encoding::CborValue::Bytes(vec![1; 32])),
-            (1, licoarc::encoding::CborValue::Bytes(vec![2; 32])),
-            (2, licoarc::encoding::CborValue::Bytes(vec![3; 32])),
-            (3, licoarc::encoding::CborValue::Bytes(vec![4; 32])),
-            (4, licoarc::encoding::CborValue::Bytes(vec![5; 32])),
-            (5, licoarc::encoding::CborValue::Unsigned(7)),
-            (6, licoarc::encoding::CborValue::Bytes(vec![6; 32])),
-            (7, licoarc::encoding::CborValue::Unsigned(0)),
+            (0, cordinary::encoding::CborValue::Bytes(vec![1; 32])),
+            (1, cordinary::encoding::CborValue::Bytes(vec![2; 32])),
+            (2, cordinary::encoding::CborValue::Bytes(vec![3; 32])),
+            (3, cordinary::encoding::CborValue::Bytes(vec![4; 32])),
+            (4, cordinary::encoding::CborValue::Bytes(vec![5; 32])),
+            (5, cordinary::encoding::CborValue::Unsigned(7)),
+            (6, cordinary::encoding::CborValue::Bytes(vec![6; 32])),
+            (7, cordinary::encoding::CborValue::Unsigned(0)),
         ]),
     ))
     .unwrap();
-    assert!(licoarc::endpoint::decode_session_accept(&extra_label).is_err());
+    assert!(cordinary::endpoint::decode_session_accept(&extra_label).is_err());
 }
 
 #[test]

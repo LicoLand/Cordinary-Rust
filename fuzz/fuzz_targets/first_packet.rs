@@ -3,5 +3,5 @@
 use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|data: &[u8]| {
-    let _ = licoarc::endpoint::decode_first_packet(data);
+    let _ = cordinary::endpoint::decode_first_packet(data);
 });

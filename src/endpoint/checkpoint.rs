@@ -63,7 +63,7 @@ use super::{
 };
 
 const CHECKPOINT_VERSION: u64 = 1;
-const CHECKPOINT_DOMAIN: &[u8] = b"LICOARC-V1/ENDPOINT-CHECKPOINT/SNAPSHOT\0";
+const CHECKPOINT_DOMAIN: &[u8] = b"CORDINARY-V1/ENDPOINT-CHECKPOINT/SNAPSHOT\0";
 /// Largest checkpoint accepted or produced, independent of the component
 /// bounds it already enforces.
 const MAX_CHECKPOINT_BYTES: usize = 40 * 1024 * 1024;

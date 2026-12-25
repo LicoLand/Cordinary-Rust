@@ -20,35 +20,35 @@ use crate::{
 };
 
 const OPERATIONS: &[&str] = &[
-    "licoarc.foundation.canonicalize-governance-json.v1",
-    "licoarc.foundation.decode-deterministic-cbor.v1",
-    "licoarc.foundation.encode-deterministic-cbor.v1",
-    "licoarc.identity.compute-profile.v1",
-    "licoarc.identity.compute-user-authority-state-digest.v1",
-    "licoarc.identity.validate-user-authority-transition.v1",
-    "licoarc.identity.apply-user-authority-catch-up.v1",
-    "licoarc.identity.admit-protected-authority-payload.v1",
-    "licoarc.group.apply-member-confirmation.v1",
-    "licoarc.reliable.apply-endpoint-confirmation.v1",
-    "licoarc.protection.admit-prekey-pair.v1",
-    "licoarc.protection.commit-first-packet.v1",
-    "licoarc.protection.compute-session-accept.v1",
-    "licoarc.protection.delete-session.v1",
-    "licoarc.protection.encode-ratchet-header.v1",
-    "licoarc.protection.frame-protected-record.v1",
-    "licoarc.protection.hybrid-key-schedule-authority.v1",
-    "licoarc.protection.observe-prekey-bundle.v1",
-    "licoarc.protection.receive-record.v1",
-    "licoarc.protection.restart-session.v1",
-    "licoarc.protection.send-first-packet.v1",
-    "licoarc.protection.send-record.v1",
-    "licoarc.protection.validate-authority-session-binding.v1",
-    "licoarc.protection.validate-hybrid-result.v1",
-    "licoarc.protection.validate-profile-shapes.v1",
-    "licoarc.protection.verify-handshake-authentication.v1",
-    "licoarc.protection.verify-session-accept.v1",
-    "licoarc.schema.validate-closed.v1",
-    "licoarc.security.validate-accounting.v1",
+    "cordinary.foundation.canonicalize-governance-json.v1",
+    "cordinary.foundation.decode-deterministic-cbor.v1",
+    "cordinary.foundation.encode-deterministic-cbor.v1",
+    "cordinary.identity.compute-profile.v1",
+    "cordinary.identity.compute-user-authority-state-digest.v1",
+    "cordinary.identity.validate-user-authority-transition.v1",
+    "cordinary.identity.apply-user-authority-catch-up.v1",
+    "cordinary.identity.admit-protected-authority-payload.v1",
+    "cordinary.group.apply-member-confirmation.v1",
+    "cordinary.reliable.apply-endpoint-confirmation.v1",
+    "cordinary.protection.admit-prekey-pair.v1",
+    "cordinary.protection.commit-first-packet.v1",
+    "cordinary.protection.compute-session-accept.v1",
+    "cordinary.protection.delete-session.v1",
+    "cordinary.protection.encode-ratchet-header.v1",
+    "cordinary.protection.frame-protected-record.v1",
+    "cordinary.protection.hybrid-key-schedule-authority.v1",
+    "cordinary.protection.observe-prekey-bundle.v1",
+    "cordinary.protection.receive-record.v1",
+    "cordinary.protection.restart-session.v1",
+    "cordinary.protection.send-first-packet.v1",
+    "cordinary.protection.send-record.v1",
+    "cordinary.protection.validate-authority-session-binding.v1",
+    "cordinary.protection.validate-hybrid-result.v1",
+    "cordinary.protection.validate-profile-shapes.v1",
+    "cordinary.protection.verify-handshake-authentication.v1",
+    "cordinary.protection.verify-session-accept.v1",
+    "cordinary.schema.validate-closed.v1",
+    "cordinary.security.validate-accounting.v1",
 ];
 
 pub(super) fn supports(operation_id: &str) -> bool {
@@ -63,47 +63,47 @@ pub(super) fn execute(
     provider: &impl Provider,
 ) -> Result<Expected, Error> {
     let result = match operation_id {
-        "licoarc.foundation.canonicalize-governance-json.v1" => canonicalize(input),
-        "licoarc.foundation.decode-deterministic-cbor.v1" => decode_cbor(input),
-        "licoarc.foundation.encode-deterministic-cbor.v1" => encode_cbor(input),
-        "licoarc.schema.validate-closed.v1" => validate_closed_schema(input),
-        "licoarc.identity.compute-profile.v1" => compute_profile(input, line, provider),
-        "licoarc.identity.compute-user-authority-state-digest.v1" => {
+        "cordinary.foundation.canonicalize-governance-json.v1" => canonicalize(input),
+        "cordinary.foundation.decode-deterministic-cbor.v1" => decode_cbor(input),
+        "cordinary.foundation.encode-deterministic-cbor.v1" => encode_cbor(input),
+        "cordinary.schema.validate-closed.v1" => validate_closed_schema(input),
+        "cordinary.identity.compute-profile.v1" => compute_profile(input, line, provider),
+        "cordinary.identity.compute-user-authority-state-digest.v1" => {
             compute_authority_digest(input, provider)?
         }
-        "licoarc.identity.validate-user-authority-transition.v1" => {
+        "cordinary.identity.validate-user-authority-transition.v1" => {
             validate_authority_transition(input, provider)?
         }
-        "licoarc.identity.apply-user-authority-catch-up.v1" => {
+        "cordinary.identity.apply-user-authority-catch-up.v1" => {
             apply_authority_catch_up(input, provider)?
         }
-        "licoarc.identity.admit-protected-authority-payload.v1" => {
+        "cordinary.identity.admit-protected-authority-payload.v1" => {
             admit_authority_payload(input, provider)?
         }
-        "licoarc.reliable.apply-endpoint-confirmation.v1" => apply_confirmation(input),
-        "licoarc.group.apply-member-confirmation.v1" => apply_confirmation(input),
-        "licoarc.protection.admit-prekey-pair.v1" => admit_prekey(input),
-        "licoarc.protection.commit-first-packet.v1" => commit_first_packet(input),
-        "licoarc.protection.compute-session-accept.v1" => compute_session_accept(input, provider),
-        "licoarc.protection.delete-session.v1" => delete_session(input),
-        "licoarc.protection.encode-ratchet-header.v1" => encode_ratchet_header(input),
-        "licoarc.protection.frame-protected-record.v1" => frame_record(input),
-        "licoarc.protection.hybrid-key-schedule-authority.v1" => hybrid_schedule(input, provider),
-        "licoarc.protection.observe-prekey-bundle.v1" => observe_prekey(input),
-        "licoarc.protection.receive-record.v1" => receive_record(input),
-        "licoarc.protection.restart-session.v1" => restart_session(input),
-        "licoarc.protection.send-first-packet.v1" => send_first_packet(input),
-        "licoarc.protection.send-record.v1" => send_record(input),
-        "licoarc.protection.validate-authority-session-binding.v1" => {
+        "cordinary.reliable.apply-endpoint-confirmation.v1" => apply_confirmation(input),
+        "cordinary.group.apply-member-confirmation.v1" => apply_confirmation(input),
+        "cordinary.protection.admit-prekey-pair.v1" => admit_prekey(input),
+        "cordinary.protection.commit-first-packet.v1" => commit_first_packet(input),
+        "cordinary.protection.compute-session-accept.v1" => compute_session_accept(input, provider),
+        "cordinary.protection.delete-session.v1" => delete_session(input),
+        "cordinary.protection.encode-ratchet-header.v1" => encode_ratchet_header(input),
+        "cordinary.protection.frame-protected-record.v1" => frame_record(input),
+        "cordinary.protection.hybrid-key-schedule-authority.v1" => hybrid_schedule(input, provider),
+        "cordinary.protection.observe-prekey-bundle.v1" => observe_prekey(input),
+        "cordinary.protection.receive-record.v1" => receive_record(input),
+        "cordinary.protection.restart-session.v1" => restart_session(input),
+        "cordinary.protection.send-first-packet.v1" => send_first_packet(input),
+        "cordinary.protection.send-record.v1" => send_record(input),
+        "cordinary.protection.validate-authority-session-binding.v1" => {
             validate_authority_session_binding(input)
         }
-        "licoarc.protection.validate-hybrid-result.v1" => validate_hybrid(input),
-        "licoarc.protection.validate-profile-shapes.v1" => validate_shapes(input, context),
-        "licoarc.protection.verify-handshake-authentication.v1" => {
+        "cordinary.protection.validate-hybrid-result.v1" => validate_hybrid(input),
+        "cordinary.protection.validate-profile-shapes.v1" => validate_shapes(input, context),
+        "cordinary.protection.verify-handshake-authentication.v1" => {
             verify_handshake(input, line, provider)
         }
-        "licoarc.protection.verify-session-accept.v1" => verify_session_accept(input),
-        "licoarc.security.validate-accounting.v1" => validate_security(input, line),
+        "cordinary.protection.verify-session-accept.v1" => verify_session_accept(input),
+        "cordinary.security.validate-accounting.v1" => validate_security(input, line),
         _ => return Err(failure(ErrorCode::UnsupportedConformanceCase)),
     };
     Ok(result)
@@ -470,9 +470,9 @@ fn authority_fixture(provider: &impl Provider) -> Result<AuthorityFixture, Error
     let other_recovery = authority_pair(provider, "recovery", 30)?;
     let device = authority_pair(provider, "management", 40)?;
     let other_device = authority_pair(provider, "management", 50)?;
-    let protocol_line_id = provider.sha256(b"licoarc-rust-conformance:protocol-line");
-    let endpoint_identity_ref = provider.sha256(b"licoarc-rust-conformance:endpoint");
-    let identity_state_digest = provider.sha256(b"licoarc-rust-conformance:endpoint-state");
+    let protocol_line_id = provider.sha256(b"cordinary-rust-conformance:protocol-line");
+    let endpoint_identity_ref = provider.sha256(b"cordinary-rust-conformance:endpoint");
+    let identity_state_digest = provider.sha256(b"cordinary-rust-conformance:endpoint-state");
     let user_identity_ref =
         identity::derive_user_identity_ref(provider, &management.keys, &recovery.keys)?;
     let mut genesis = json!({
@@ -968,7 +968,7 @@ fn compute_session_accept(input: &Value, provider: &impl KdfProvider) -> Expecte
     ) else {
         return protocol_error("invalid-encoding");
     };
-    let mut message = b"LICOARC-V1/HANDSHAKE/SESSION-ACCEPT-MAC\0".to_vec();
+    let mut message = b"CORDINARY-V1/HANDSHAKE/SESSION-ACCEPT-MAC\0".to_vec();
     message.extend_from_slice(&unsigned);
     match provider.hmac_sha256(&key, &message) {
         Ok(mac) => result(json!({ "macHex": hex(&mac), "bytes": 32 })),
@@ -1048,7 +1048,7 @@ fn hybrid_schedule(input: &Value, provider: &impl Provider) -> Expected {
     ) else {
         return protocol_error("handshake-rejected");
     };
-    let mut salt_input = b"LICOARC-V1/HYBRID/EXTRACT-SALT\0".to_vec();
+    let mut salt_input = b"CORDINARY-V1/HYBRID/EXTRACT-SALT\0".to_vec();
     salt_input.extend_from_slice(&handshake);
     let salt = provider.sha256(&salt_input);
     let mut ikm = x25519.to_vec();
@@ -1060,7 +1060,7 @@ fn hybrid_schedule(input: &Value, provider: &impl Provider) -> Expected {
         provider,
         &salt,
         &ikm,
-        b"LICOARC-V1/HYBRID/ROOT\0",
+        b"CORDINARY-V1/HYBRID/ROOT\0",
         &handshake,
         32,
     ) else {
@@ -1070,7 +1070,7 @@ fn hybrid_schedule(input: &Value, provider: &impl Provider) -> Expected {
         provider,
         &salt,
         &ikm,
-        b"LICOARC-V1/HANDSHAKE/CLIENT-CONFIRM-KEY\0",
+        b"CORDINARY-V1/HANDSHAKE/CLIENT-CONFIRM-KEY\0",
         &handshake,
         32,
     ) else {
@@ -1080,7 +1080,7 @@ fn hybrid_schedule(input: &Value, provider: &impl Provider) -> Expected {
         provider,
         &salt,
         &ikm,
-        b"LICOARC-V1/HANDSHAKE/CLIENT-CONFIRM-NONCE\0",
+        b"CORDINARY-V1/HANDSHAKE/CLIENT-CONFIRM-NONCE\0",
         &handshake,
         12,
     ) else {
@@ -1090,7 +1090,7 @@ fn hybrid_schedule(input: &Value, provider: &impl Provider) -> Expected {
         provider,
         &salt,
         &ikm,
-        b"LICOARC-V1/HANDSHAKE/SESSION-ACCEPT-KEY\0",
+        b"CORDINARY-V1/HANDSHAKE/SESSION-ACCEPT-KEY\0",
         &handshake,
         32,
     ) else {
@@ -1106,7 +1106,7 @@ fn hybrid_schedule(input: &Value, provider: &impl Provider) -> Expected {
         &key,
         &nonce,
         &handshake,
-        b"LICOARC-V1/HANDSHAKE/CLIENT-CONFIRM\0",
+        b"CORDINARY-V1/HANDSHAKE/CLIENT-CONFIRM\0",
     ) else {
         return protocol_error("provider-failure");
     };
@@ -1646,32 +1646,32 @@ mod authority_tests {
 
         assert_eq!(
             hex(&user_ref),
-            "c73b9b2483d43ef992159c8bf84d65efac0f712f6bd2edb29d28ed7a3941931b"
+            "88fe0518e4c03a1263f19fa7f98ba4e550a35fd343a44a6fb467ed5b66fcd717"
         );
         assert_eq!(
             hex(&identity::user_authority_state_digest(&provider, &state).expect("state digest")),
-            "c91d9ba34346d35bf039ead202878364efd304ad5c9c9c6f60e8b57db7c37181"
+            "02abb2c516e9c4c917e12e52a5576e2e083fc8b6541715efb392dad758520067"
         );
         assert_eq!(
             hex(&identity::authority_signature_input(&provider, &state).expect("authority input")),
             concat!(
-                "4c49434f4152432d56312f555345522d415554484f524954592d53544154452f5349474e00",
-                "c91d9ba34346d35bf039ead202878364efd304ad5c9c9c6f60e8b57db7c37181"
+                "434f5244494e4152592d56312f555345522d415554484f524954592d53544154452f5349474e00",
+                "02abb2c516e9c4c917e12e52a5576e2e083fc8b6541715efb392dad758520067"
             )
         );
         assert_eq!(
             hex(&identity::device_possession_input(&state, &device).expect("device input")),
             concat!(
-                "4c49434f4152432d56312f555345522d415554484f524954592f4445564943452d504f5353455353494f4e00",
-                "855820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5820c73b9b2483d43ef992159c8bf84d65efac0f712f6bd2edb29d28ed7a3941931b005820bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb5820cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                "434f5244494e4152592d56312f555345522d415554484f524954592f4445564943452d504f5353455353494f4e00",
+                "855820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa582088fe0518e4c03a1263f19fa7f98ba4e550a35fd343a44a6fb467ed5b66fcd717005820bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb5820cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
             )
         );
         let replacement =
             identity::replacement_possession_input(&state).expect("replacement possession input");
-        assert_eq!(replacement.len(), 4437);
+        assert_eq!(replacement.len(), 4439);
         assert_eq!(
             hex(&provider.sha256(&replacement)),
-            "bdc64ba431f64a4d2c50e95ff4ae8e047474833b7dd5633e31dc288091bbd4e7"
+            "0918ca406529910b69908ee33deab4894c4cefc3c37b3627c1e668de8035f7df"
         );
     }
 
